@@ -1,8 +1,8 @@
 package me.mossfet.damagetint.commands;
 
 import com.mojang.brigadier.CommandDispatcher;
-import com.mojang.brigadier.arguments.BoolArgumentType;
-import com.mojang.brigadier.arguments.FloatArgumentType;
+import net.minecraft.commands.arguments.BooleanArgument;
+import net.minecraft.commands.arguments.FloatArgument;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
 import me.mossfet.damagetint.TintConfig;
@@ -10,24 +10,23 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.suggestions.SuggestLiteralString;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
-
-import static net.minecraft.commands.SharedSuggestionProvider.suggest;
 
 public class TintCommand {
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
         LiteralArgumentBuilder<CommandSourceStack> command = Commands.literal("tint")
                 .executes(TintCommand::status)
-                .then(Commands.argument("health", FloatArgumentType.floatArg(0))
-                        .suggests((c, b) -> suggest(new String[]{"0", "10", "20"}, b))
-                        .executes(c -> changeThreshold(c, FloatArgumentType.getFloat(c, "health"))))
+                .then(Commands.argument("health", FloatArgument.floatArg(0))
+                        .suggests(SuggestLiteralString.suggestLiteral("0", "10", "20"))
+                        .executes(c -> changeThreshold(c, FloatArgument.getFloat(c, "health"))))
                 .then(Commands.literal("reset")
                         .executes(TintCommand::reset))
                 .then(Commands.literal("dynamic")
                         .executes(TintCommand::dynamicStatus)
-                        .then(Commands.argument("value", BoolArgumentType.bool())
-                                .executes(c -> dynamic(c, BoolArgumentType.getBool(c, "value")))));
+                        .then(Commands.argument("value", BooleanArgument.bool())
+                                .executes(c -> dynamic(c, BooleanArgument.getBool(c, "value")))));
         dispatcher.register(command);
     }
 
