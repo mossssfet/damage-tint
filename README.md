@@ -30,5 +30,5 @@ The configuration is global and applies to every world and server.
 
 ## Compiling
 - Clone this repo.
-- Follow the fabric docs for setup/build: https://docs.fabricmc.net/1.21.11/develop/
+- Follow the fabric docs for setup/build: https://fabricmc.net/develop/
   
